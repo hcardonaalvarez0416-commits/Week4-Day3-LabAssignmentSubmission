@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body id="Gallery">
+
+
+
+    <div id="container">
+
+
+        <header>
+            <img src="images/oakland 3.png" alt="Our community" width="1280" height="564">
+
+            <div class="main-header">
+                <div class="logo">
+                    <img src="images/oaklans.jpg" alt="Meet Your Soulmate Logo" width="125">
+
+                </div>
+
+
+
+            </div>
+            <nav class="main-menu">
+
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="page2.html">About</a></li>
+                    <li class="active"><a href="page4.html">Gallery</a></li>
+                    <li><a href="page3.html">Contact</a></li>
+
+                </ul>
+
+            </nav>
+        </header>
+
+
+        <main>
+            <h1>Check your beatiful Soul Mates waiting for you</h1>
+            <p>Here are the photos of the soulmates waiting for you!</p>
+
+            <ul id="album">
+                <!-- <li class="photo"><img src="images/adopt1.jpg" alt="adopt1" /></li>
+                <li class="photo"><img src="images/adopt2.jpg" alt="adopt2" /></li>
+                <li class="photo"><img src="images/adopt3.jpg" alt="adopt3" /></li>
+                <li class="photo"><img src="images/adopt4.jpg" alt="adopt4" /></li>
+                <li class="photo"><img src="images/adopt5.jpg" alt="adopt5" /></li>
+                <li class="photo"><img src="images/adopt6.jpg" alt="adopt6" /></li>
+                <li class="photo"><img src="images/adopt7.jpg" alt="adopt7" /></li>
+                <li class="photo"><img src="images/adopt8.jpg" alt="adopt8" /></li>
+                <li class="photo"><img src="images/adopt9.jpg" alt="adopt9" /></li>
+                <li class="photo"><img src="images/adopt10.jpg" alt="adopt10" /></li>
+                <li class="photo"><img src="images/adopt11.jpg" alt="adopt11" /></li>
+                <li class="photo"><img src="images/adopt12.jpg" alt="adopt12" /></li>
+                <li class="photo"><img src="images/adopt13.jpg" alt="adopt13" /></li>
+                <li class="photo"><img src="images/adopt14.jpg" alt="adopt14" /></li>
+                <li class="photo"><img src="images/adopt15.jpg" alt="adopt15" /></li>
+                <li class="photo"><img src="images/adopt16.jpg" alt="adopt16" /></li>
+                <li class="photo"><img src="images/adopt17.jpg" alt="adopt17" /></li>
+                <li class="photo"><img src="images/adopt18.jpg" alt="adopt18" /></li> -->
+            </ul>
+
+
+
+
+
+
+
+
+
+
+        </main>
+
+
+
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+
+        <!-- Footer information -->
+        <footer>&copy; Copyright 2022 Westcliff Project</footer>
+
+    </div>
+
+    <script>
+        var photos = []; //Declare an empty array to store image element
+        var fileNames = []; //Declare an empty element to store image file names
+        var imageList = []; //Declare an empty array to store html list that contain an image
+        var image; //Declare an empty variable to store the assembled image list codes
+        var openList = "<li class='photo'>"; //Declare a variable to contain open list tag
+        var closeList = "</li>"; //Declare a variable to contain close list tag
+
+        //Create a loop to create 18 images starting with index of 0
+        for (var i = 0; i < 18; i++) {
+            fileNames.push("adopt" + (i + 1)); //Create image file name and store in the array
+            photos.push("<img src='images/" + fileNames[i] + ".jpg'>"); //Assemble file name into image element and store in an array
+            image = openList + photos[i] + closeList; //Assemble image element from array with list elements and store in a variable
+            imageList.push(image); //Store(push) the assembled list codes into an array
+            //Display all eighteen image codes stored in the array
+            document.getElementById("album").innerHTML = imageList; 
+        }
+
+
+
+ 
+
+    </script>
+
+
+
+
+
+</body>
+
+</html>
