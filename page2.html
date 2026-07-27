@@ -82,7 +82,15 @@
                 </tfoot>
             </table>
 
-            <img src="images/Teo.jpeg" alt="Teo Image" width="200"><img src="images/hoshi.jpeg" alt="Hoshi   Image" width="200"><img src="images/Lola & Galileo.jpeg" alt="Lola Image" width="200"><img src="images/Manu.jpeg" alt="Galileo Image" width="200">
+
+            <ul id="album2">
+                <!-- <li class="photo"><img src="images/pet1.jpeg" alt="Teo" /></li>
+                <li class="photo"><img src="images/pet2.jpeg" alt="Hoshi" /></li>
+                <li class="photo"><img src="images/pet3.jpeg" alt="Lola & Galileo" /></li>
+                <li class="photo"><img src="images/pet4.jpeg" alt="Manu" /></li> -->
+        </ul>
+ 
+            
 
         </main>
 
@@ -101,5 +109,39 @@
 
     </div>
     <!-- End Container -->
+
+<script>
+    var photos = []; //Declare an empty array to store image element
+    var fileNames = []; //Declare an empty element to store image file names
+    var imageList = []; //Declare an empty array to store html list that contain an image
+    var image; //Declare an empty variable to store the assembled image list codes
+    var openList = "<li class='photo'>"; //Declare a variable to contain open list tag
+    var closeList = "</li>"; //Declare a variable to contain close list tag
+
+    var captions = [
+        "Teo", "Hoshi", "Lola & Galileo", "Manu",
+    ];
+
+    //Create a loop to create 18 images starting with index of 0
+    for (var i = 0; i < 4; i++) {
+        fileNames.push("pet" + (i + 1)); //Create image file name and store in the array
+        photos.push("<img src='images/" + fileNames[i] + ".jpeg'>"); //Assemble file name into image element and store in an array
+        
+        
+        var captionHtml = "<div class='caption'>" + captions[i] + "</div>";
+        
+        image = openList + photos[i] + captionHtml + closeList; 
+        
+        imageList.push(image); //Store(push) the assembled list codes into an array
+    }
+
+    document.getElementById("album2").innerHTML = imageList.join(""); 
+</script>
+
+
+
+
+
+
 </body>
 </html>
