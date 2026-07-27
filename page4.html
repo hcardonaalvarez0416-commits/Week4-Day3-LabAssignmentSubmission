@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gallery</title>
     <link rel="stylesheet" href="styles.css" />
+
   </head>
 
   <body id="Gallery">
@@ -61,6 +62,18 @@
                 <li class="photo"><img src="images/adopt17.jpg" alt="adopt17" /></li>
                 <li class="photo"><img src="images/adopt18.jpg" alt="adopt18" /></li> -->
         </ul>
+
+<div id="infoBox">
+    <h2 id="infoHeading"></h2>
+    <p id="infoText"></p>
+    <a href="#" id="closeBtn">Click This To Close</a>
+  </div>
+
+
+
+
+
+
       </main>
 
       <br />
@@ -76,69 +89,70 @@
     </div>
 
     <script>
-      var photos = []; //Declare an empty array to store image element
-      var fileNames = []; //Declare an empty element to store image file names
-      var imageList = []; //Declare an empty array to store html list that contain an image
-      var image; //Declare an empty variable to store the assembled image list codes
-      var openList = "<li class='photo'>"; //Declare a variable to contain open list tag
-      var closeList = "</li>"; //Declare a variable to contain close list tag
+      // var photos = []; //Declare an empty array to store image element
+      // var fileNames = []; //Declare an empty element to store image file names
+      // var imageList = []; //Declare an empty array to store html list that contain an image
+      // var image; //Declare an empty variable to store the assembled image list codes
+      // var openList = "<li class='photo'>"; //Declare a variable to contain open list tag
+      // var closeList = "</li>"; //Declare a variable to contain close list tag
 
-      var captions = [
-        "Jasper 1",
-        "Jasper 2",
-        "Petunio 1",
-        "Petunio 2",
-        "Charles 1",
-        "Charles 2",
-        "Uncle Tom 1",
-        "Uncle tom 2",
-        "Rex 1",
-        "rex 2",
-        "shadow 1",
-        "shadow 2",
-        "tora 1",
-        "tora 2",
-        "manchas 1",
-        "manchas 2",
-        "mr rabbit 1",
-        "Mr rabbit 2",
-      ];
-      var hoverDescriptions = [
-        "High-energy and joyful. A total social butterfly who loves outdoor playtime, running on the grass, and showing off a happy, tongue-out smile.",
-        "Attentive and loyal. With elegant, upright ears, this slender tan pup loves finding a sunny spot on the floor to lounge and keeping a close eye on their favorite human.",
-        "Quiet lazy afternoon resting by the window",
-        "Energetic cat exploring the backyard greens",
-        "Sweet-natured and gentle. This adorable scruffy pup looks ready for a cozy walk or a movie night on the couch",
-        "Loves taking long naps on fluffy rugs",
-        "Enjoys chasing laser pointers around rooms",
-        "Perfect family companion for small children",
-        "Regal and soulful. This majestic dog has a calm, dignified presence and thrives on deep, affectionate bonds with family.",
-        "Enthusiastic and athletic. This striking brindle pup loves going on long walks with a sturdy harness, always ready for the next big outdoor adventure.",
-        "Sporting bright eyes and beautiful pointy ears, this dog is eager to learn new tricks, please their handler, and play fetch all day.",
-        "Extremely intelligent and quick at training",
-        "A small bundle of pure joy and energy",
-        "Quiet companion that loves listening to music",
-        "Beautiful markings with a very shiny coat",
-        "LOVES belly rubs and playing with plushies",
-        "Enjoys chewing fresh organic crunchy carrots",
-        "Very active jumper that loves exploring spaces",
-      ];
+      // var captions = [
+      //   "Jasper 1",
+      //   "Jasper 2",
+      //   "Petunio 1",
+      //   "Petunio 2",
+      //   "Charles 1",
+      //   "Charles 2",
+      //   "Uncle Tom 1",
+      //   "Uncle tom 2",
+      //   "Rex 1",
+      //   "rex 2",
+      //   "shadow 1",
+      //   "shadow 2",
+      //   "tora 1",
+      //   "tora 2",
+      //   "manchas 1",
+      //   "manchas 2",
+      //   "mr rabbit 1",
+      //   "Mr rabbit 2",
+      // ];
+      // var hoverDescriptions = [
+      //   "High-energy and joyful. A total social butterfly who loves outdoor playtime, running on the grass, and showing off a happy, tongue-out smile.",
+      //   "Attentive and loyal. With elegant, upright ears, this slender tan pup loves finding a sunny spot on the floor to lounge and keeping a close eye on their favorite human.",
+      //   "Quiet lazy afternoon resting by the window",
+      //   "Energetic cat exploring the backyard greens",
+      //   "Sweet-natured and gentle. This adorable scruffy pup looks ready for a cozy walk or a movie night on the couch",
+      //   "Loves taking long naps on fluffy rugs",
+      //   "Enjoys chasing laser pointers around rooms",
+      //   "Perfect family companion for small children",
+      //   "Regal and soulful. This majestic dog has a calm, dignified presence and thrives on deep, affectionate bonds with family.",
+      //   "Enthusiastic and athletic. This striking brindle pup loves going on long walks with a sturdy harness, always ready for the next big outdoor adventure.",
+      //   "Sporting bright eyes and beautiful pointy ears, this dog is eager to learn new tricks, please their handler, and play fetch all day.",
+      //   "Extremely intelligent and quick at training",
+      //   "A small bundle of pure joy and energy",
+      //   "Quiet companion that loves listening to music",
+      //   "Beautiful markings with a very shiny coat",
+      //   "LOVES belly rubs and playing with plushies",
+      //   "Enjoys chewing fresh organic crunchy carrots",
+      //   "Very active jumper that loves exploring spaces",
+      // ];
 
-      //Create a loop to create 18 images starting with index of 0
-      for (var i = 0; i < 18; i++) {
-        fileNames.push("adopt" + (i + 1)); //Create image file name and store in the array
-        photos.push("<img src='images/" + fileNames[i] + ".jpg'>"); //Assemble file name into image element and store in an array
+      // //Create a loop to create 18 images starting with index of 0
+      // for (var i = 0; i < 18; i++) {
+      //   fileNames.push("adopt" + (i + 1)); //Create image file name and store in the array
+      //   photos.push("<img src='images/" + fileNames[i] + ".jpg'>"); //Assemble file name into image element and store in an array
 
-        var captionHtml = "<div class='caption'>" + captions[i] + "</div>";
-        var overlayHtml = "<div class='overlay-desc'>" + hoverDescriptions[i] + "</div>";
+      //   var captionHtml = "<div class='caption'>" + captions[i] + "</div>";
+      //   var overlayHtml = "<div class='overlay-desc'>" + hoverDescriptions[i] + "</div>";
 
-        image = openList + "<div class='img-container'>" + photos[i] + overlayHtml + "</div>" + captionHtml + closeList; 
+      //   image = openList + "<div class='img-container'>" + photos[i] + overlayHtml + "</div>" + captionHtml + closeList; 
         
 
-        imageList.push(image); 
-      }
+      //   imageList.push(image); 
+      // }
 
-      document.getElementById("album").innerHTML = imageList.join("");
+      // document.getElementById("album").innerHTML = imageList.join("");
     </script>
+    <script src="script.js"></script>
   </body>
 </html>

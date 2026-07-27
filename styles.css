@@ -223,3 +223,47 @@ main #album {
     object-fit: cover;        
     border-radius: 8px;       
 }
+
+#infoBox {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  background-color: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  
+  /* DOM CSS property: visibility */
+  visibility: hidden; 
+  z-index: 1000;
+}
+
+#infoHeading {
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+#infoText {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+#closeBtn {
+  color: #ffeb3b;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#closeBtn:hover {
+  text-decoration: underline;
+}
